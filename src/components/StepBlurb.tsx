@@ -4,7 +4,7 @@ export function StepBlurb({ feature }: { feature: Feature }) {
   const { heading, body } = feature.properties
 
   return (
-    <div className="topo-card flex w-11/12 flex-col gap-3 md:w-2/3">
+    <div className="topo-card flex w-full flex-col gap-3">
       <h2 className="prose-mourne font-display max-w-none text-2xl font-bold text-ink">
         {heading}
       </h2>

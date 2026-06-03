@@ -1,4 +1,5 @@
-import pointsOfInterest from '../data/points-of-interest-mourne.json'
+import { getWalkConfig, type WalkId } from '../data/walks'
+import type { Feature } from '../types'
 
 export interface BlurbType {
   link: string
@@ -6,20 +7,26 @@ export interface BlurbType {
   body: string
 }
 
-export function getBlurbs(): BlurbType[] {
-  return pointsOfInterest.features.map((feature) => ({
+export function getBlurbs(walkId: WalkId): BlurbType[] {
+  const { collection } = getWalkConfig(walkId)
+  return (collection.features as Feature[]).map((feature) => ({
     link: feature.properties.link,
     heading: feature.properties.heading,
     body: feature.properties.body,
   }))
 }
 
-export function getFeatureByStepId(stepId: string) {
-  return pointsOfInterest.features.find(
+export function getFeatureByStepId(
+  walkId: WalkId,
+  stepId: string,
+): Feature | undefined {
+  const { collection } = getWalkConfig(walkId)
+  return (collection.features as Feature[]).find(
     (feature) => feature.properties.link === stepId,
   )
 }
 
-export function getFirstStepId(): string {
-  return pointsOfInterest.features[0].properties.link
+export function getFirstStepId(walkId: WalkId): string {
+  const { collection } = getWalkConfig(walkId)
+  return (collection.features as Feature[])[0].properties.link
 }

@@ -1,23 +1,25 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import pointsOfInterest from '../data/points-of-interest-mourne.json'
 import { useMap } from '../context/MapContext'
 import { useScrollArea } from '../context/ScrollAreaContext'
+import { useWalk } from '../context/WalkContext'
 import useIntersectionObserver from '../hooks/useIntersectionObserver'
+import type { WalkId } from '../data/walks'
 import type { Feature } from '../types'
 import { flyToLocation } from '../utils/flyToLocation'
 import { scrollToStepOnce } from '../utils/scrollToStep'
 import { StepBlurb } from './StepBlurb'
 
-const features = pointsOfInterest.features as Feature[]
 const SCROLL_SYNC_DEBOUNCE_MS = 120
 
 function ScrollStep({
   feature,
   activeStepId,
+  walkId,
 }: {
   feature: Feature
   activeStepId: string
+  walkId: WalkId
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollRef, getScrollSyncLock, isUserScrolling } = useScrollArea()
@@ -59,8 +61,8 @@ function ScrollStep({
 
       if (activeStepId !== stepId) {
         void navigate({
-          to: '/walk/$stepId',
-          params: { stepId },
+          to: '/walk/$walkId/$stepId',
+          params: { walkId, stepId },
           replace: true,
         })
       }
@@ -81,24 +83,27 @@ function ScrollStep({
     feature,
     stepId,
     activeStepId,
+    walkId,
     navigate,
     getScrollSyncLock,
     isUserScrolling,
   ])
 
   return (
-    <div ref={ref} id={stepId} className="scroll-mt-4">
+    <div ref={ref} id={stepId} className="scroll-mt-4 pointer-events-auto">
       <StepBlurb feature={feature} />
     </div>
   )
 }
 
 export function WalkStepsScroll({ activeStepId }: { activeStepId: string }) {
-  const { scrollRef, getScrollSyncLock } = useScrollArea()
+  const { scrollRef, getScrollSyncLock, isUserScrolling } = useScrollArea()
+  const { walkId, features } = useWalk()
   const prevStepId = useRef<string | null>(null)
 
   useLayoutEffect(() => {
     if (getScrollSyncLock()) return
+    if (isUserScrolling()) return
 
     const scroll = scrollRef.current
     const element = document.getElementById(activeStepId)
@@ -118,15 +123,19 @@ export function WalkStepsScroll({ activeStepId }: { activeStepId: string }) {
     if (Math.abs(offset) > 50) {
       scrollToStepOnce(activeStepId, scroll, 'smooth')
     }
-  }, [activeStepId, scrollRef, getScrollSyncLock])
+  }, [activeStepId, scrollRef, getScrollSyncLock, isUserScrolling])
 
   return (
-    <div className="relative z-10 mb-108 flex flex-col items-center gap-108">
+    <div
+      key={walkId}
+      className="relative mb-108 flex flex-col gap-108"
+    >
       {features.map((feature) => (
         <ScrollStep
           key={feature.properties.link}
           feature={feature}
           activeStepId={activeStepId}
+          walkId={walkId}
         />
       ))}
     </div>

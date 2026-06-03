@@ -1,12 +1,10 @@
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useMap } from './context/MapContext'
 import { useScrollArea } from './context/ScrollAreaContext'
-import { getBlurbs, getFeatureByStepId } from './utils/getBlurbs'
+import { useWalk } from './context/WalkContext'
 import { flyToLocation } from './utils/flyToLocation'
+import { getBlurbs, getFeatureByStepId } from './utils/getBlurbs'
 import { scrollToStepOnce } from './utils/scrollToStep'
-import type { Feature } from './types'
-
-const blurbs = getBlurbs()
 
 const stepLinkBase =
   'flex w-full items-center gap-3 rounded-md p-3 text-sm text-ink transition-colors hover:bg-grid/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heather'
@@ -18,6 +16,8 @@ export default function Navigation() {
   const navigate = useNavigate()
   const { scrollRef, lockScrollSync } = useScrollArea()
   const { map } = useMap()
+  const { walkId } = useWalk()
+  const blurbs = getBlurbs(walkId)
 
   return (
     <div className="relative z-10 hidden min-h-0 w-full flex-shrink-0 flex-grow-0 flex-col border-r border-grid bg-buff topo-pattern sm:w-1/4 md:flex md:w-1/5">
@@ -29,8 +29,8 @@ export default function Navigation() {
           {blurbs.map(({ link, heading }, index) => (
             <li className="flex-shrink-0 flex-grow-0" key={link}>
               <Link
-                to="/walk/$stepId"
-                params={{ stepId: link }}
+                to="/walk/$walkId/$stepId"
+                params={{ walkId, stepId: link }}
                 className={stepLinkBase}
                 activeProps={{
                   className: `${stepLinkBase} border-l-4 border-heather bg-parchment/80 pl-2 font-semibold hover:bg-parchment/80 [&>span:first-child]:border-heather [&>span:first-child]:bg-heather [&>span:first-child]:text-parchment`,
@@ -38,13 +38,13 @@ export default function Navigation() {
                 onClick={async (e) => {
                   e.preventDefault()
                   lockScrollSync(link)
-                  const feature = getFeatureByStepId(link)
+                  const feature = getFeatureByStepId(walkId, link)
                   if (map && feature) {
-                    flyToLocation(map, feature as Feature)
+                    flyToLocation(map, feature)
                   }
                   await navigate({
-                    to: '/walk/$stepId',
-                    params: { stepId: link },
+                    to: '/walk/$walkId/$stepId',
+                    params: { walkId, stepId: link },
                     replace: true,
                   })
                   scrollToStepOnce(link, scrollRef.current, 'smooth')
@@ -57,10 +57,8 @@ export default function Navigation() {
           ))}
         </ul>
       </div>
-      <footer className="shrink-0 border-t border-grid/80 p-4 text-sm text-contour flex items-center justify-center">
-        <div>
-        Made by
-        </div>
+      <footer className="flex shrink-0 items-center justify-center border-t border-grid/80 p-4 text-sm text-contour">
+        <div>Made by</div>
         <div>
           <a
             className="pl-1 text-water underline decoration-grid underline-offset-2 transition-colors hover:text-moss"

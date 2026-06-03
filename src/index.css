@@ -117,3 +117,8 @@
 .map-image {
   z-index: 0;
 }
+
+/* Let map receive drag/zoom except on step cards (pointer-events-auto) */
+.steps-scroll {
+  pointer-events: none;
+}

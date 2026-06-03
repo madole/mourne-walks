@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WalkRouteImport } from './routes/walk'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as WalkStepIdRouteImport } from './routes/walk/$stepId'
+import { Route as WalkIndexRouteImport } from './routes/walk/index'
+import { Route as WalkWalkIdRouteImport } from './routes/walk/$walkId'
+import { Route as WalkWalkIdStepIdRouteImport } from './routes/walk/$walkId/$stepId'
 
 const WalkRoute = WalkRouteImport.update({
   id: '/walk',
@@ -23,34 +25,60 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WalkStepIdRoute = WalkStepIdRouteImport.update({
+const WalkIndexRoute = WalkIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WalkRoute,
+} as any)
+const WalkWalkIdRoute = WalkWalkIdRouteImport.update({
+  id: '/$walkId',
+  path: '/$walkId',
+  getParentRoute: () => WalkRoute,
+} as any)
+const WalkWalkIdStepIdRoute = WalkWalkIdStepIdRouteImport.update({
   id: '/$stepId',
   path: '/$stepId',
-  getParentRoute: () => WalkRoute,
+  getParentRoute: () => WalkWalkIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/walk': typeof WalkRouteWithChildren
-  '/walk/$stepId': typeof WalkStepIdRoute
+  '/walk/$walkId': typeof WalkWalkIdRouteWithChildren
+  '/walk/': typeof WalkIndexRoute
+  '/walk/$walkId/$stepId': typeof WalkWalkIdStepIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/walk': typeof WalkRouteWithChildren
-  '/walk/$stepId': typeof WalkStepIdRoute
+  '/walk/$walkId': typeof WalkWalkIdRouteWithChildren
+  '/walk': typeof WalkIndexRoute
+  '/walk/$walkId/$stepId': typeof WalkWalkIdStepIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/walk': typeof WalkRouteWithChildren
-  '/walk/$stepId': typeof WalkStepIdRoute
+  '/walk/$walkId': typeof WalkWalkIdRouteWithChildren
+  '/walk/': typeof WalkIndexRoute
+  '/walk/$walkId/$stepId': typeof WalkWalkIdStepIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/walk' | '/walk/$stepId'
+  fullPaths:
+    | '/'
+    | '/walk'
+    | '/walk/$walkId'
+    | '/walk/'
+    | '/walk/$walkId/$stepId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/walk' | '/walk/$stepId'
-  id: '__root__' | '/' | '/walk' | '/walk/$stepId'
+  to: '/' | '/walk/$walkId' | '/walk' | '/walk/$walkId/$stepId'
+  id:
+    | '__root__'
+    | '/'
+    | '/walk'
+    | '/walk/$walkId'
+    | '/walk/'
+    | '/walk/$walkId/$stepId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -74,22 +102,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/walk/$stepId': {
-      id: '/walk/$stepId'
-      path: '/$stepId'
-      fullPath: '/walk/$stepId'
-      preLoaderRoute: typeof WalkStepIdRouteImport
+    '/walk/': {
+      id: '/walk/'
+      path: '/'
+      fullPath: '/walk/'
+      preLoaderRoute: typeof WalkIndexRouteImport
       parentRoute: typeof WalkRoute
+    }
+    '/walk/$walkId': {
+      id: '/walk/$walkId'
+      path: '/$walkId'
+      fullPath: '/walk/$walkId'
+      preLoaderRoute: typeof WalkWalkIdRouteImport
+      parentRoute: typeof WalkRoute
+    }
+    '/walk/$walkId/$stepId': {
+      id: '/walk/$walkId/$stepId'
+      path: '/$stepId'
+      fullPath: '/walk/$walkId/$stepId'
+      preLoaderRoute: typeof WalkWalkIdStepIdRouteImport
+      parentRoute: typeof WalkWalkIdRoute
     }
   }
 }
 
+interface WalkWalkIdRouteChildren {
+  WalkWalkIdStepIdRoute: typeof WalkWalkIdStepIdRoute
+}
+
+const WalkWalkIdRouteChildren: WalkWalkIdRouteChildren = {
+  WalkWalkIdStepIdRoute: WalkWalkIdStepIdRoute,
+}
+
+const WalkWalkIdRouteWithChildren = WalkWalkIdRoute._addFileChildren(
+  WalkWalkIdRouteChildren,
+)
+
 interface WalkRouteChildren {
-  WalkStepIdRoute: typeof WalkStepIdRoute
+  WalkWalkIdRoute: typeof WalkWalkIdRouteWithChildren
+  WalkIndexRoute: typeof WalkIndexRoute
 }
 
 const WalkRouteChildren: WalkRouteChildren = {
-  WalkStepIdRoute: WalkStepIdRoute,
+  WalkWalkIdRoute: WalkWalkIdRouteWithChildren,
+  WalkIndexRoute: WalkIndexRoute,
 }
 
 const WalkRouteWithChildren = WalkRoute._addFileChildren(WalkRouteChildren)

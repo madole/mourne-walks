@@ -1,12 +1,31 @@
 import { useEffect, useRef } from 'react'
 import mapboxgl from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
-import pointsOfInterest from './data/points-of-interest-mourne.json'
 import { useMap } from './context/MapContext'
+import { useScrollArea } from './context/ScrollAreaContext'
+import { useWalk } from './context/WalkContext'
+import { getWalkConfig } from './data/walks'
+
+function hasZoomModifier(event: { metaKey: boolean; ctrlKey: boolean }) {
+  return event.metaKey || event.ctrlKey
+}
+
+function wheelDeltaY(event: WheelEvent) {
+  const scale =
+    event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? window.innerHeight
+        : 1
+  return event.deltaY * scale
+}
 
 export default function Mapbox() {
   const ref = useRef<HTMLDivElement>(null)
   const { accessToken, setMap } = useMap()
+  const { scrollRef } = useScrollArea()
+  const { walkId } = useWalk()
+  const collection = getWalkConfig(walkId).collection
 
   useEffect(() => {
     const container = ref.current
@@ -14,13 +33,47 @@ export default function Mapbox() {
 
     mapboxgl.accessToken = accessToken
 
+    const onWheelCapture = (event: WheelEvent) => {
+      const target = event.target
+      if (!(target instanceof Node) || !container.contains(target)) {
+        return
+      }
+
+      if (hasZoomModifier(event)) {
+        return
+      }
+
+      const scrollEl = scrollRef.current
+      if (!scrollEl) return
+
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      scrollEl.scrollBy({
+        top: wheelDeltaY(event),
+        left: 0,
+        behavior: 'instant',
+      })
+    }
+
+    document.addEventListener('wheel', onWheelCapture, {
+      capture: true,
+      passive: false,
+    })
+
     const mapInstance = new mapboxgl.Map({
       container,
       style: 'mapbox://styles/mapbox/satellite-v9',
-      center: pointsOfInterest.features[0].geometry
-        .coordinates as mapboxgl.LngLatLike,
+      center: collection.features[0].geometry.coordinates as mapboxgl.LngLatLike,
       pitch: 60,
       zoom: 15,
+      interactive: true,
+      cooperativeGestures: true,
+      scrollZoom: true,
+      boxZoom: false,
+      doubleClickZoom: false,
+      touchZoomRotate: true,
+      touchPitch: false,
+      dragRotate: true,
     })
 
     setMap(mapInstance)
@@ -28,6 +81,7 @@ export default function Mapbox() {
     mapInstance.resize()
 
     mapInstance.on('load', () => {
+      mapInstance.dragPan.enable()
       mapInstance.resize()
       mapInstance.addSource('mapbox-dem', {
         type: 'raster-dem',
@@ -43,7 +97,7 @@ export default function Mapbox() {
       })
       mapInstance.addSource('points-of-interest', {
         type: 'geojson',
-        data: pointsOfInterest,
+        data: collection,
       })
       mapInstance.addLayer({
         id: 'points-of-interest',
@@ -67,14 +121,15 @@ export default function Mapbox() {
     }
 
     return () => {
+      document.removeEventListener('wheel', onWheelCapture, { capture: true })
       resizeObserver.disconnect()
       setMap(null)
       mapInstance.remove()
     }
-  }, [accessToken, setMap])
+  }, [accessToken, collection, scrollRef, setMap])
 
   return (
-    <div className="map-image pointer-events-none absolute inset-0 z-0">
+    <div className="map-image absolute inset-0 z-0">
       <div className="h-full w-full" ref={ref} />
     </div>
   )
