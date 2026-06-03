@@ -4,17 +4,15 @@ import 'mapbox-gl/dist/mapbox-gl.css'
 import pointsOfInterest from './data/points-of-interest-mourne.json'
 import { useMap } from './context/MapContext'
 
-const API_KEY = import.meta.env.VITE_MAPBOX_KEY as string
-
-mapboxgl.accessToken = API_KEY
-
 export default function Mapbox() {
   const ref = useRef<HTMLDivElement>(null)
-  const { setMap } = useMap()
+  const { accessToken, setMap } = useMap()
 
   useEffect(() => {
     const container = ref.current
-    if (!container) return
+    if (!container || !accessToken) return
+
+    mapboxgl.accessToken = accessToken
 
     const mapInstance = new mapboxgl.Map({
       container,
@@ -81,7 +79,7 @@ export default function Mapbox() {
       setMap(null)
       mapInstance.remove()
     }
-  }, [setMap])
+  }, [accessToken, setMap])
 
   return (
     <div className="map-image pointer-events-none absolute inset-0 z-0">

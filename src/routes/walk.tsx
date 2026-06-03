@@ -4,17 +4,20 @@ import { MapProvider } from '../context/MapContext'
 import { ScrollAreaProvider } from '../context/ScrollAreaContext'
 import Mapbox from '../map'
 import Navigation from '../navigation'
+import { getMapboxAccessToken } from '../server/mapbox'
 
 export const Route = createFileRoute('/walk')({
   ssr: false,
+  loader: () => getMapboxAccessToken(),
   component: WalkLayout,
 })
 
 function WalkLayout() {
+  const { accessToken } = Route.useLoaderData()
   const scrollRef = useRef<HTMLDivElement>(null)
 
   return (
-    <MapProvider>
+    <MapProvider accessToken={accessToken}>
       <div className="grid h-screen grid-rows-[auto_1fr_auto] overflow-hidden">
         <nav className="flex flex-col items-center justify-center bg-white p-4 md:pl-60">
           <h1 className="prose prose-2xl text-5xl text-center uppercase">
