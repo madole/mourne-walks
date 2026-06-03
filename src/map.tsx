@@ -1,72 +1,136 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { h } from "preact";
-import { useEffect, useRef } from "preact/compat";
-import mapboxgl from "mapbox-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
-import pointsOfInterest from "./data/points-of-interest-mourne.json";
+import { useEffect, useRef } from 'react'
+import mapboxgl from 'mapbox-gl'
+import 'mapbox-gl/dist/mapbox-gl.css'
+import { useMap } from './context/MapContext'
+import { useScrollArea } from './context/ScrollAreaContext'
+import { useWalk } from './context/WalkContext'
+import { getWalkConfig } from './data/walks'
 
-const API_KEY = import.meta.env.VITE_MAPBOX_KEY as string;
+function hasZoomModifier(event: { metaKey: boolean; ctrlKey: boolean }) {
+  return event.metaKey || event.ctrlKey
+}
 
-mapboxgl.accessToken = API_KEY;
+function wheelDeltaY(event: WheelEvent) {
+  const scale =
+    event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? window.innerHeight
+        : 1
+  return event.deltaY * scale
+}
 
-export let map: mapboxgl.Map;
-
-const Mapbox = () => {
-  const ref = useRef<HTMLDivElement>(null);
+export default function Mapbox() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { accessToken, setMap } = useMap()
+  const { scrollRef } = useScrollArea()
+  const { walkId } = useWalk()
+  const collection = getWalkConfig(walkId).collection
 
   useEffect(() => {
-    if (!ref.current) return;
-    map = new mapboxgl.Map({
-      container: ref.current,
-      style: "mapbox://styles/mapbox/satellite-v9",
-      center: pointsOfInterest.features[0].geometry
-        .coordinates as mapboxgl.LngLatLike,
+    const container = ref.current
+    if (!container || !accessToken) return
+
+    mapboxgl.accessToken = accessToken
+
+    const onWheelCapture = (event: WheelEvent) => {
+      const target = event.target
+      if (!(target instanceof Node) || !container.contains(target)) {
+        return
+      }
+
+      if (hasZoomModifier(event)) {
+        return
+      }
+
+      const scrollEl = scrollRef.current
+      if (!scrollEl) return
+
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      scrollEl.scrollBy({
+        top: wheelDeltaY(event),
+        left: 0,
+        behavior: 'instant',
+      })
+    }
+
+    document.addEventListener('wheel', onWheelCapture, {
+      capture: true,
+      passive: false,
+    })
+
+    const mapInstance = new mapboxgl.Map({
+      container,
+      style: 'mapbox://styles/mapbox/satellite-v9',
+      center: collection.features[0].geometry.coordinates as mapboxgl.LngLatLike,
       pitch: 60,
       zoom: 15,
-    });
-    map.on("load", () => {
-      map.addSource("mapbox-dem", {
-        type: "raster-dem",
-        url: "mapbox://mapbox.mapbox-terrain-dem-v1",
+      interactive: true,
+      cooperativeGestures: true,
+      scrollZoom: true,
+      boxZoom: false,
+      doubleClickZoom: false,
+      touchZoomRotate: true,
+      touchPitch: false,
+      dragRotate: true,
+    })
+
+    setMap(mapInstance)
+
+    mapInstance.resize()
+
+    mapInstance.on('load', () => {
+      mapInstance.dragPan.enable()
+      mapInstance.resize()
+      mapInstance.addSource('mapbox-dem', {
+        type: 'raster-dem',
+        url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
         tileSize: 512,
         maxzoom: 14,
-      });
-      map.setTerrain({ source: "mapbox-dem", exaggeration: 1.5 });
-      map.addLayer({
-        id: "hillshading",
-        source: "mapbox-dem",
-        type: "hillshade",
-      });
-      map.addSource("points-of-interest", {
-        type: "geojson",
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        data: pointsOfInterest,
-      });
-      // add markers for each point in the points-of-interest source
-      map.addLayer({
-        id: "points-of-interest",
-        type: "circle",
-        source: "points-of-interest",
+      })
+      mapInstance.setTerrain({ source: 'mapbox-dem', exaggeration: 1.5 })
+      mapInstance.addLayer({
+        id: 'hillshading',
+        source: 'mapbox-dem',
+        type: 'hillshade',
+      })
+      mapInstance.addSource('points-of-interest', {
+        type: 'geojson',
+        data: collection,
+      })
+      mapInstance.addLayer({
+        id: 'points-of-interest',
+        type: 'circle',
+        source: 'points-of-interest',
         paint: {
-          "circle-radius": ["coalesce", ["get", "circle-radius"], 15],
-          "circle-color": ["coalesce", ["get", "circle-color"], "red"],
-          "circle-stroke-width": [
-            "coalesce",
-            ["get", "circle-stroke-width"],
-            5,
-          ],
-          "circle-stroke-color": [
-            "coalesce",
-            ["get", "circle-stroke-color"],
-            "#fff",
-          ],
+          'circle-radius': ['coalesce', ['get', 'circle-radius'], 15],
+          'circle-color': '#4F6B52',
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#F4EFE4',
         },
-      });
-    });
-  }, []);
+      })
+    })
 
-  return <div class="h-full w-full fixed inset-0 map-image" ref={ref} />;
-};
+    const resizeObserver = new ResizeObserver(() => {
+      mapInstance.resize()
+    })
+    const mapFrame = container.parentElement
+    if (mapFrame) {
+      resizeObserver.observe(mapFrame)
+    }
 
-export default Mapbox;
+    return () => {
+      document.removeEventListener('wheel', onWheelCapture, { capture: true })
+      resizeObserver.disconnect()
+      setMap(null)
+      mapInstance.remove()
+    }
+  }, [accessToken, collection, scrollRef, setMap])
+
+  return (
+    <div className="map-image absolute inset-0 z-0">
+      <div className="h-full w-full" ref={ref} />
+    </div>
+  )
+}

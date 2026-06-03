@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "7016a94a6cbcc2694356b15b8aa8a972",
+      "type": "Feature",
+      "properties": {
+        "link": "step1",
+        "heading": "Carrick Little car park",
+        "body": "Start at Carrick Little, where the Head Road meets the Oldtown Road above Annalong. Parking is informal and fills quickly on fine weekends; an optional paid car park a short way up the track offers more secure parking. From here the Mourne Rambler bus can drop you in summer, and Annalong village is only a few minutes away for food and toilets before you head onto the hill."
+      },
+      "geometry": {
+        "coordinates": [
+          -5.943059,
+          54.128619
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "d11c98ff539e69ef826319377cd9bf8d",
+      "type": "Feature",
+      "properties": {
+        "link": "step2",
+        "heading": "Track into Annalong Valley",
+        "body": "Follow the clear stony track north between old boulder walls. This was once a droving road, with cattle driven into the high Mourne pastures each summer. The valley opens ahead with the bulk of Slieve Binnian and its neighbours closing in as you gain height.",
+        "bearing": 15
+      },
+      "geometry": {
+        "coordinates": [
+          -5.942433604725418,
+          54.131752183085126
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "a43000fb47198b9db9a6e1b728097a37",
+      "type": "Feature",
+      "properties": {
+        "link": "step3",
+        "heading": "Mourne Wall stile",
+        "body": "After about a kilometre you reach the Mourne Wall, cut here by an iron gate and a stone step stile. Cross the stile and turn left to follow the wall uphill on the rugged flank of Slieve Binnian. The wall is the obvious handrail for much of the ascent.",
+        "bearing": 15
+      },
+      "geometry": {
+        "coordinates": [
+          -5.944312838970883,
+          54.13687552482303
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "5ebcd45209a6e00d54c62e60df970bf9",
+      "type": "Feature",
+      "properties": {
+        "link": "step4",
+        "heading": "Climbing with the wall",
+        "body": "The wall climbs steeply over granite and heather. Multiple paths have worn in over the years, but staying near the wall keeps you on the main line. Take your time on the loose stone; the crest and the famous granite tors appear long before you reach the highest ground."
+      },
+      "geometry": {
+        "coordinates": [
+          -5.961714602731371,
+          54.141915142308555
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "a25c968fe285b7251b16c33b5517b6ce",
+      "type": "Feature",
+      "properties": {
+        "link": "step5",
+        "heading": "The tors",
+        "body": "The wall runs into bare granite below the summit. Drift right towards a notch in the ridge rather than forcing a line straight up the face. Pick your way past the Back Castles and the wrinkled little tors, then along the crest towards the North Tor, where the ground drops away towards the Silent Valley side."
+      },
+      "geometry": {
+        "coordinates": [
+          -5.976635512906206,
+          54.142235375176085
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "id": "080764504cdde9abd57967dc373f9f6b",
+      "type": "Feature",
+      "properties": {
+        "link": "step6",
+        "heading": "Summit of Slieve Binnian",
+        "body": "The summit of Slieve Binnian stands at 747 m, the third-highest peak in Northern Ireland. On a clear day the view takes in the full Mourne sweep, the Isle of Man, and sometimes the Wicklow Hills beyond Dublin. An iron survey post marks the top near the highest rock; descend with care on the granite, and many walkers continue over the North Tor before dropping to Blue Lough and the forest track back to the car park.",
+        "zoom": 15,
+        "bearing": 40
+      },
+      "geometry": {
+        "coordinates": [
+          -5.980057,
+          54.141928
+        ],
+        "type": "Point"
+      }
+    }
+  ]
+}

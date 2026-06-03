@@ -1,7 +1,124 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --spacing-108: 100vh;
+
+  --color-buff: #f4efe4;
+  --color-parchment: #faf6ee;
+  --color-contour: #7a6b55;
+  --color-heather: #4f6b52;
+  --color-moss: #3d5c40;
+  --color-water: #5c7a8a;
+  --color-ink: #2c2824;
+  --color-grid: #c9bfb0;
+
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-buff text-ink antialiased font-sans;
+  }
+}
+
+@layer components {
+  .topo-chrome {
+    @apply relative bg-buff;
+    background-image: url('/topo-lines.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .topo-chrome::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-contour) 0,
+      var(--color-contour) 8px,
+      transparent 8px,
+      transparent 14px
+    );
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .topo-chrome-top::after {
+    top: 0;
+    bottom: auto;
+  }
+
+  .topo-pattern {
+    background-image: url('/topo-lines.svg');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+  }
+
+  .topo-card {
+    @apply relative rounded-md border border-contour/20 bg-buff p-6 md:p-8;
+    box-shadow: 0 2px 12px rgb(44 40 36 / 0.14);
+  }
+
+  .topo-card::before,
+  .topo-card::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--color-contour);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .topo-card::before {
+    top: 10px;
+    left: 10px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+
+  .topo-card::after {
+    bottom: 10px;
+    right: 10px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+
+  .prose-mourne {
+    @apply prose max-w-none;
+    --tw-prose-body: var(--color-ink);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-lead: var(--color-contour);
+    --tw-prose-links: var(--color-water);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-counters: var(--color-contour);
+    --tw-prose-bullets: var(--color-heather);
+    --tw-prose-hr: var(--color-grid);
+    --tw-prose-quotes: var(--color-contour);
+    --tw-prose-quote-borders: var(--color-heather);
+    --tw-prose-captions: var(--color-contour);
+    --tw-prose-code: var(--color-ink);
+    --tw-prose-pre-code: var(--color-parchment);
+    --tw-prose-pre-bg: var(--color-ink);
+    --tw-prose-th-borders: var(--color-grid);
+    --tw-prose-td-borders: var(--color-grid);
+  }
+}
 
 .map-image {
-    z-index: -1;
+  z-index: 0;
+}
+
+/* Let map receive drag/zoom except on step cards (pointer-events-auto) */
+.steps-scroll {
+  pointer-events: none;
 }
