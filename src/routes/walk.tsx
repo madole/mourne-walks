@@ -18,12 +18,15 @@ function WalkLayout() {
 
   return (
     <MapProvider accessToken={accessToken}>
-      <div className="grid h-screen grid-rows-[auto_1fr_auto] overflow-hidden">
-        <nav className="flex flex-col items-center justify-center bg-white p-4 md:pl-60">
-          <h1 className="prose prose-2xl text-5xl text-center uppercase">
+      <div className="grid h-screen grid-rows-[auto_1fr] overflow-hidden">
+        <nav className="topo-chrome relative z-20 flex flex-col items-center justify-center px-4 py-6">
+          <h1 className="font-display text-center text-4xl font-bold tracking-wide text-ink uppercase md:text-5xl">
             Mourne walks
           </h1>
-          <h2 className="prose prose-xl text-center">Slieve Donard</h2>
+          <div className="mt-2 h-px w-24 bg-grid" aria-hidden />
+          <h2 className="mt-2 text-center text-sm font-medium tracking-[0.2em] text-contour uppercase">
+            Slieve Donard
+          </h2>
         </nav>
         <ScrollAreaProvider scrollRef={scrollRef}>
           <div className="flex min-h-0 overflow-hidden flex-col sm:flex-row">
@@ -39,22 +42,6 @@ function WalkLayout() {
             </main>
           </div>
         </ScrollAreaProvider>
-        <footer className="flex justify-center bg-white p-4 md:pl-60">
-          <div>
-            Made by
-            <a
-              className="pl-1 text-sky-400 underline"
-              href="https://madole.xyz"
-              rel="noreferrer"
-              target="_blank"
-            >
-              @madole
-            </a>
-            <span role="img" className="pl-2 text-xl" aria-label="wave">
-              👋
-            </span>
-          </div>
-        </footer>
       </div>
     </MapProvider>
   )

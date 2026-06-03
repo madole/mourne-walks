@@ -51,17 +51,9 @@ export default function Mapbox() {
         source: 'points-of-interest',
         paint: {
           'circle-radius': ['coalesce', ['get', 'circle-radius'], 15],
-          'circle-color': ['coalesce', ['get', 'circle-color'], 'red'],
-          'circle-stroke-width': [
-            'coalesce',
-            ['get', 'circle-stroke-width'],
-            5,
-          ],
-          'circle-stroke-color': [
-            'coalesce',
-            ['get', 'circle-stroke-color'],
-            '#fff',
-          ],
+          'circle-color': '#4F6B52',
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#F4EFE4',
         },
       })
     })
