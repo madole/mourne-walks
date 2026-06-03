@@ -1,0 +1,11 @@
+[build]
+  command = "pnpm run build"
+  publish = "dist/client"
+  functions = ".netlify/v1/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[dev]
+  command = "pnpm run dev"
+  port = 3000

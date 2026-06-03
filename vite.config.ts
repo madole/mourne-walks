@@ -1,3 +1,4 @@
+import netlify from '@netlify/vite-plugin-tanstack-start'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
@@ -14,6 +15,7 @@ export default defineConfig({
         enabled: true,
       },
     }),
+    netlify(),
     viteReact(),
     tailwindcss(),
   ],
