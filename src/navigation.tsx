@@ -1,50 +1,54 @@
-import { getBlurbs } from "./utils/getBlurbs";
-import pointsOfInterest from "./data/points-of-interest-mourne.json";
-import { h } from "preact";
-import { flyToLocation } from "./utils/flyToLocation";
-import { useEffect, useState } from "preact/compat";
-import { Feature } from "./types";
+import { Link, useNavigate } from '@tanstack/react-router'
+import { useMap } from './context/MapContext'
+import { useScrollArea } from './context/ScrollAreaContext'
+import { getBlurbs, getFeatureByStepId } from './utils/getBlurbs'
+import { flyToLocation } from './utils/flyToLocation'
+import { scrollToStepOnce } from './utils/scrollToStep'
+import type { Feature } from './types'
 
-const blurbs = getBlurbs();
+const blurbs = getBlurbs()
 
-const Navigation = () => {
-  const [url, setUrl] = useState(window.location.href.split("#")[1]);
-
-  useEffect(() => {
-    window.addEventListener("historyStateReplaced", () => {
-      setUrl(window.location.href.split("#")[1]);
-    });
-  }, []);
+export default function Navigation() {
+  const navigate = useNavigate()
+  const { scrollRef, lockScrollSync } = useScrollArea()
+  const { map } = useMap()
 
   return (
-    <div className="sm:w-1/4 md:w-1/5 w-full flex-shrink flex-grow-0 px-2 hidden md:block bg-white -mt-28">
-      <div className="sticky top-0 p-4 overflow-scroll">
-        <div className="prose prose-lg  font-bold pb-5">Steps</div>
-        <ul className="flex sm:flex-col content-center justify-between">
-          {blurbs.map(({ link, heading }, index) => (
+    <div className="relative z-10 hidden w-full flex-shrink-0 flex-grow-0 bg-white px-2 sm:w-1/4 md:block md:w-1/5 md:-mt-28">
+      <div className="sticky top-0 overflow-scroll p-4">
+        <div className="prose prose-lg pb-5 font-bold">Steps</div>
+        <ul className="flex content-center justify-between sm:flex-col">
+          {blurbs.map(({ link, heading }) => (
             <li className="flex-shrink-0 flex-grow-0" key={link}>
-              <a
-                className={`w-full block p-4 cursor-pointer hover:bg-gray-200 rounded-lg prose ${
-                  url === link ? "bg-gray-100" : ""
-                }`}
-                href={`#${link}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector(`#${link}`)?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                  const feature = pointsOfInterest.features[index] as Feature;
-                  flyToLocation(feature);
+              <Link
+                to="/walk/$stepId"
+                params={{ stepId: link }}
+                className="prose block w-full cursor-pointer rounded-lg p-4 hover:bg-gray-200"
+                activeProps={{
+                  className:
+                    'prose block w-full cursor-pointer rounded-lg bg-gray-100 p-4 hover:bg-gray-200',
+                }}
+                onClick={async (e) => {
+                  e.preventDefault()
+                  lockScrollSync(link)
+                  const feature = getFeatureByStepId(link)
+                  if (map && feature) {
+                    flyToLocation(map, feature as Feature)
+                  }
+                  await navigate({
+                    to: '/walk/$stepId',
+                    params: { stepId: link },
+                    replace: true,
+                  })
+                  scrollToStepOnce(link, scrollRef.current, 'smooth')
                 }}
               >
                 {heading}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
       </div>
     </div>
-  );
-};
-
-export default Navigation;
+  )
+}

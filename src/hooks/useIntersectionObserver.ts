@@ -1,44 +1,50 @@
-import { RefObject } from "preact";
-import { useEffect, useState } from "preact/compat";
+import { useEffect, useState, type RefObject } from 'react'
 
 interface Args extends IntersectionObserverInit {
-  freezeOnceVisible?: boolean;
+  freezeOnceVisible?: boolean
+  scrollRootRef?: RefObject<Element | null>
 }
 
-function useIntersectionObserver(
-  elementRef: RefObject<Element>,
+export default function useIntersectionObserver(
+  elementRef: RefObject<Element | null>,
   {
     threshold = 0,
     root = null,
-    rootMargin = "0%",
+    rootMargin = '0%',
     freezeOnceVisible = false,
-  }: Args
+    scrollRootRef,
+  }: Args,
 ): IntersectionObserverEntry | undefined {
-  const [entry, setEntry] = useState<IntersectionObserverEntry>();
+  const [entry, setEntry] = useState<IntersectionObserverEntry>()
 
-  const frozen = entry?.isIntersecting && freezeOnceVisible;
-
-  const updateEntry = ([entry]: IntersectionObserverEntry[]): void => {
-    setEntry(entry);
-  };
+  const frozen = entry?.isIntersecting && freezeOnceVisible
 
   useEffect(() => {
-    const node = elementRef?.current; // DOM Ref
-    const hasIOSupport = !!window.IntersectionObserver;
+    const node = elementRef.current
+    const hasIOSupport = !!window.IntersectionObserver
 
-    if (!hasIOSupport || frozen || !node) return;
+    if (!hasIOSupport || frozen || !node) return
 
-    const observerParams = { threshold, root, rootMargin };
-    const observer = new IntersectionObserver(updateEntry, observerParams);
+    let observer: IntersectionObserver
 
-    observer.observe(node);
+    const setup = () => {
+      observer?.disconnect()
+      const scrollRoot = scrollRootRef?.current ?? root
+      observer = new IntersectionObserver(
+        ([observedEntry]) => setEntry(observedEntry),
+        { threshold, root: scrollRoot, rootMargin },
+      )
+      observer.observe(node)
+    }
 
-    return () => observer.disconnect();
+    setup()
+    const frame = requestAnimationFrame(setup)
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [elementRef, JSON.stringify(threshold), root, rootMargin, frozen]);
+    return () => {
+      cancelAnimationFrame(frame)
+      observer?.disconnect()
+    }
+  }, [elementRef, scrollRootRef, threshold, root, rootMargin, frozen])
 
-  return entry;
+  return entry
 }
-
-export default useIntersectionObserver;

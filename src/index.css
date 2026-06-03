@@ -3,5 +3,5 @@
 @tailwind utilities;
 
 .map-image {
-    z-index: -1;
+  z-index: 0;
 }

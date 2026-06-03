@@ -1,72 +1,91 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { h } from "preact";
-import { useEffect, useRef } from "preact/compat";
-import mapboxgl from "mapbox-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
-import pointsOfInterest from "./data/points-of-interest-mourne.json";
+import { useEffect, useRef } from 'react'
+import mapboxgl from 'mapbox-gl'
+import 'mapbox-gl/dist/mapbox-gl.css'
+import pointsOfInterest from './data/points-of-interest-mourne.json'
+import { useMap } from './context/MapContext'
 
-const API_KEY = import.meta.env.VITE_MAPBOX_KEY as string;
+const API_KEY = import.meta.env.VITE_MAPBOX_KEY as string
 
-mapboxgl.accessToken = API_KEY;
+mapboxgl.accessToken = API_KEY
 
-export let map: mapboxgl.Map;
-
-const Mapbox = () => {
-  const ref = useRef<HTMLDivElement>(null);
+export default function Mapbox() {
+  const ref = useRef<HTMLDivElement>(null)
+  const { setMap } = useMap()
 
   useEffect(() => {
-    if (!ref.current) return;
-    map = new mapboxgl.Map({
-      container: ref.current,
-      style: "mapbox://styles/mapbox/satellite-v9",
+    const container = ref.current
+    if (!container) return
+
+    const mapInstance = new mapboxgl.Map({
+      container,
+      style: 'mapbox://styles/mapbox/satellite-v9',
       center: pointsOfInterest.features[0].geometry
         .coordinates as mapboxgl.LngLatLike,
       pitch: 60,
       zoom: 15,
-    });
-    map.on("load", () => {
-      map.addSource("mapbox-dem", {
-        type: "raster-dem",
-        url: "mapbox://mapbox.mapbox-terrain-dem-v1",
+    })
+
+    setMap(mapInstance)
+
+    mapInstance.resize()
+
+    mapInstance.on('load', () => {
+      mapInstance.resize()
+      mapInstance.addSource('mapbox-dem', {
+        type: 'raster-dem',
+        url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
         tileSize: 512,
         maxzoom: 14,
-      });
-      map.setTerrain({ source: "mapbox-dem", exaggeration: 1.5 });
-      map.addLayer({
-        id: "hillshading",
-        source: "mapbox-dem",
-        type: "hillshade",
-      });
-      map.addSource("points-of-interest", {
-        type: "geojson",
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
+      })
+      mapInstance.setTerrain({ source: 'mapbox-dem', exaggeration: 1.5 })
+      mapInstance.addLayer({
+        id: 'hillshading',
+        source: 'mapbox-dem',
+        type: 'hillshade',
+      })
+      mapInstance.addSource('points-of-interest', {
+        type: 'geojson',
         data: pointsOfInterest,
-      });
-      // add markers for each point in the points-of-interest source
-      map.addLayer({
-        id: "points-of-interest",
-        type: "circle",
-        source: "points-of-interest",
+      })
+      mapInstance.addLayer({
+        id: 'points-of-interest',
+        type: 'circle',
+        source: 'points-of-interest',
         paint: {
-          "circle-radius": ["coalesce", ["get", "circle-radius"], 15],
-          "circle-color": ["coalesce", ["get", "circle-color"], "red"],
-          "circle-stroke-width": [
-            "coalesce",
-            ["get", "circle-stroke-width"],
+          'circle-radius': ['coalesce', ['get', 'circle-radius'], 15],
+          'circle-color': ['coalesce', ['get', 'circle-color'], 'red'],
+          'circle-stroke-width': [
+            'coalesce',
+            ['get', 'circle-stroke-width'],
             5,
           ],
-          "circle-stroke-color": [
-            "coalesce",
-            ["get", "circle-stroke-color"],
-            "#fff",
+          'circle-stroke-color': [
+            'coalesce',
+            ['get', 'circle-stroke-color'],
+            '#fff',
           ],
         },
-      });
-    });
-  }, []);
+      })
+    })
 
-  return <div class="h-full w-full fixed inset-0 map-image" ref={ref} />;
-};
+    const resizeObserver = new ResizeObserver(() => {
+      mapInstance.resize()
+    })
+    const mapFrame = container.parentElement
+    if (mapFrame) {
+      resizeObserver.observe(mapFrame)
+    }
 
-export default Mapbox;
+    return () => {
+      resizeObserver.disconnect()
+      setMap(null)
+      mapInstance.remove()
+    }
+  }, [setMap])
+
+  return (
+    <div className="map-image pointer-events-none absolute inset-0 z-0">
+      <div className="h-full w-full" ref={ref} />
+    </div>
+  )
+}
