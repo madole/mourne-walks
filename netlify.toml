@@ -4,7 +4,7 @@
   functions = ".netlify/v1/functions"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
 
 [dev]
   command = "pnpm run dev"
