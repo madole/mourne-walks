@@ -1,7 +1,7 @@
 import type { FeatureCollection, Point } from 'geojson'
 import binnianCollection from './points-of-interest-binnian.json'
 import donardCollection from './points-of-interest-mourne.json'
-import seafinDonardCollection from './points-of-interest-seafin-donard.json'
+import seefinDonardCollection from './points-of-interest-seefin-donard.json'
 
 export const DEFAULT_WALK_ID = 'donard' as const
 
@@ -16,10 +16,10 @@ export const WALKS = {
     name: 'Slieve Binnian',
     collection: binnianCollection as FeatureCollection<Point>,
   },
-  'seafin-donard': {
-    id: 'seafin-donard',
-    name: 'Seafin to Donard',
-    collection: seafinDonardCollection as FeatureCollection<Point>,
+  'seefin-donard': {
+    id: 'seefin-donard',
+    name: 'Seefin to Donard',
+    collection: seefinDonardCollection as FeatureCollection<Point>,
   },
 } as const
 
