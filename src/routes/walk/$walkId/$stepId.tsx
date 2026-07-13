@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
+import { MobileStepNav } from '../../../components/MobileStepNav'
 import { WalkStepsScroll } from '../../../components/WalkStepsScroll'
 import { isWalkId } from '../../../data/walks'
 import { getFeatureByStepId } from '../../../utils/getBlurbs'
@@ -21,5 +22,10 @@ export const Route = createFileRoute('/walk/$walkId/$stepId')({
 function WalkStepPage() {
   const { stepId } = Route.useLoaderData()
 
-  return <WalkStepsScroll activeStepId={stepId} />
+  return (
+    <>
+      <WalkStepsScroll activeStepId={stepId} />
+      <MobileStepNav activeStepId={stepId} />
+    </>
+  )
 }
