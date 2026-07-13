@@ -16,9 +16,9 @@ export function MapClarityToggle({
       aria-pressed={!textVisible}
       aria-label={textVisible ? 'Hide text to see the map' : 'Show text'}
       title={textVisible ? 'Hide text' : 'Show text'}
-      className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-grid bg-buff/95 text-ink shadow-lg backdrop-blur transition-colors hover:bg-buff focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heather"
+      className="fixed bottom-4 right-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-grid bg-buff/95 text-ink shadow-lg backdrop-blur transition-colors hover:bg-buff focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heather"
     >
-      {textVisible ? <EyeOffIcon /> : <EyeIcon />}
+      {textVisible ? <EyeIcon /> : <EyeOffIcon />}
     </button>
   )
 }
