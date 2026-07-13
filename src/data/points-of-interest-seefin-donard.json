@@ -71,8 +71,8 @@
       "type": "Feature",
       "properties": {
         "link": "step7",
-        "heading": "The Col and the Mourne Wall",
-        "body": "Descend north-west off the summit to the saddle between Slieve Donard and Slieve Commedagh, where you meet the great dry-stone Mourne Wall. Built between 1904 and 1922 by local stone masons to enclose the Silent Valley catchment, the wall marches over fifteen summits. This col is the head of the Glen River; turn and follow the water down toward Newcastle, leaving the high tops behind.",
+        "heading": "The Saddle and the Mourne Wall",
+        "body": "Descend north-west off the summit to the saddle, also known as the col, between Slieve Donard and Slieve Commedagh, where you meet the great dry-stone Mourne Wall. Built between 1904 and 1922 by local stone masons to enclose the Silent Valley catchment, the wall marches over fifteen summits. The saddle is the head of the Glen River; turn and follow the water down toward Newcastle, leaving the high tops behind.",
         "bearing": 15
       },
       "geometry": { "type": "Point", "coordinates": [-5.932957052810595, 54.18270292705404] }
