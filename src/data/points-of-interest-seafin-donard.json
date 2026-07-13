@@ -1,0 +1,102 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step1",
+        "heading": "Start on the Head Road",
+        "body": "Begin high above Annalong where the Head Road crosses the open moor near Dunnywater, at the foot of the Seefins. There's rough verge parking here and little else, so come prepared: this is a proper mountain day, a full traverse of the Eastern Mournes finishing in Newcastle. Ahead the ground rears up into a wall of heather and granite. Point yourself north-west and start climbing.",
+        "bearing": 335,
+        "circle-radius": 15,
+        "circle-color": "green",
+        "circle-stroke-width": 5,
+        "circle-stroke-color": "#fff"
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.920120268181607, 54.13325465902582] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step2",
+        "heading": "The Seefins",
+        "body": "The first pull takes you over Round Seefin and Long Seefin, a pair of short but imposing granite humps that guard the southern approach. The name comes from the Irish Suí Finn, 'Finn's seat', tied to the legendary warrior Fionn mac Cumhaill. Above about 250 metres the trees give out and heather takes over, and already the coastal plain and the Irish Sea are opening up behind you.",
+        "bearing": 340
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.920362418688244, 54.13900535575124] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step3",
+        "heading": "Rocky Mountain",
+        "body": "At 525 metres, Rocky Mountain guards the entrance to the Annalong Valley and earns its name with scattered tors and boulders across its broad top. Pause here for one of the finest views of the day so far: Slieve Binnian's tor-crowned summit rises across the valley to the west, with Ben Crom beyond, while the coast and the sea spread out to the east. The high heart of the Mournes now lies dead ahead.",
+        "bearing": 335
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.923005098935717, 54.14733147728949] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step4",
+        "heading": "Into the Annalong Valley",
+        "body": "Drop into the upper Annalong Valley, the wild glaciated trough at the core of the range. To your left the broad back of Slievelamagan (702 m) climbs steeply above Blue Lough and the Ben Crom Reservoir, while the Annalong River threads the valley floor below. This is remote, boggy ground far from any road, and the sense of scale is enormous. Keep to the higher line as you swing north toward Donard.",
+        "zoom": 15,
+        "bearing": 340
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.931129310629061, 54.16184843800671] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step5",
+        "heading": "Cove Mountain",
+        "body": "The route climbs onto the flank of Cove Mountain (655 m), named for the deep rocky coves and crags that fall away toward the reservoirs on its western side. Take care near the edges: the drops here are precipitous and the ground is a maze of granite. Behind you the whole ridge you've walked unfolds, and ahead the great pyramid of Slieve Donard finally fills the sky.",
+        "bearing": 20
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.925503749637561, 54.17570653368721] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step6",
+        "heading": "The Summit of Slieve Donard",
+        "body": "At 850 metres, Slieve Donard is the highest peak in the Mournes and in all of Northern Ireland. The summit is crowned by a large prehistoric burial cairn and, close by, a stone turret built into the Mourne Wall that offers welcome shelter from the wind. The peak is named for Saint Domhanghart, a follower of St Patrick said to have had his cell here. On a clear day the view reaches the Isle of Man, the hills of Donegal and Wicklow, and even Scotland.",
+        "zoom": 15,
+        "bearing": 300
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.920992362734111, 54.18012497327167] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step7",
+        "heading": "The Col and the Mourne Wall",
+        "body": "Descend north-west off the summit to the saddle between Slieve Donard and Slieve Commedagh, where you meet the great dry-stone Mourne Wall. Built between 1904 and 1922 by local stone masons to enclose the Silent Valley catchment, the wall marches over fifteen summits. This col is the head of the Glen River; turn and follow the water down toward Newcastle, leaving the high tops behind.",
+        "bearing": 15
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.932957052810595, 54.18270292705404] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step8",
+        "heading": "The Glen River and the Ice House",
+        "body": "The path drops steeply beside the tumbling Glen River, crossing and recrossing it as you descend into the shelter of Donard Forest. Watch on the far bank for the small stone Ice House, built by the Third Earl of Annesley in the 1830s to store ice through the year for his Donard Lodge. From here it's an easy walk down through the trees, with the town and the sea drawing steadily closer.",
+        "bearing": 30
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.909890164382997, 54.19730140752662] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "link": "step9",
+        "heading": "Finish at Donard Park",
+        "body": "The trees open out at Donard Park on the Newcastle side of the mountain, journey's end for this grand traverse from the Seefins over the roof of the Mournes. The car park here is free, though it fills fast on sunny days. Best of all, Hugh McCann's bar sits just across the way, the perfect spot for a well-earned finish-line pint after a long day on the hills.",
+        "zoom": 16,
+        "bearing": 200
+      },
+      "geometry": { "type": "Point", "coordinates": [-5.893898600535409, 54.20596400920513] }
+    }
+  ]
+}
