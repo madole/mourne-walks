@@ -50,7 +50,7 @@ function WalkLayout() {
                 <Mapbox key={walkId} />
                 <div
                   ref={scrollRef}
-                  className="steps-scroll absolute inset-0 z-10 overflow-y-auto overscroll-contain"
+                  className="steps-scroll absolute inset-0 z-10 snap-y snap-mandatory overflow-y-auto overscroll-contain md:snap-none"
                 >
                   <div className="mx-auto w-11/12 p-3 md:w-2/3">
                     <Outlet />

@@ -90,7 +90,11 @@ function ScrollStep({
   ])
 
   return (
-    <div ref={ref} id={stepId} className="scroll-mt-4 pointer-events-auto">
+    <div
+      ref={ref}
+      id={stepId}
+      className="scroll-mt-4 snap-start pointer-events-auto"
+    >
       <StepBlurb feature={feature} />
     </div>
   )
