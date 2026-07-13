@@ -20,12 +20,18 @@ function wheelDeltaY(event: WheelEvent) {
   return event.deltaY * scale
 }
 
-export default function Mapbox() {
+export default function Mapbox({ textVisible = true }: { textVisible?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const { accessToken, setMap } = useMap()
   const { scrollRef } = useScrollArea()
   const { walkId } = useWalk()
   const collection = getWalkConfig(walkId).collection
+
+  // Read by the wheel handler without re-initialising the map on every toggle.
+  const textVisibleRef = useRef(textVisible)
+  useEffect(() => {
+    textVisibleRef.current = textVisible
+  }, [textVisible])
 
   useEffect(() => {
     const container = ref.current
@@ -36,6 +42,11 @@ export default function Mapbox() {
     const onWheelCapture = (event: WheelEvent) => {
       const target = event.target
       if (!(target instanceof Node) || !container.contains(target)) {
+        return
+      }
+
+      // Text hidden: leave the wheel to the map so it can be explored freely.
+      if (!textVisibleRef.current) {
         return
       }
 

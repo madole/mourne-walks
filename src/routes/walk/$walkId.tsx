@@ -1,5 +1,6 @@
 import { createFileRoute, notFound, Outlet } from '@tanstack/react-router'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { MapClarityToggle } from '../../components/MapClarityToggle'
 import { WalkSelector } from '../../components/WalkSelector'
 import { MapProvider } from '../../context/MapContext'
 import { ScrollAreaProvider } from '../../context/ScrollAreaContext'
@@ -24,6 +25,7 @@ function WalkLayout() {
   const { accessToken } = Route.useLoaderData()
   const { walkId } = Route.useParams()
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [textVisible, setTextVisible] = useState(true)
 
   if (!isWalkId(walkId)) {
     return null
@@ -47,15 +49,21 @@ function WalkLayout() {
                 role="main"
                 className="relative min-h-0 flex-1 overflow-hidden"
               >
-                <Mapbox key={walkId} />
+                <Mapbox key={walkId} textVisible={textVisible} />
                 <div
                   ref={scrollRef}
-                  className="steps-scroll absolute inset-0 z-10 snap-y snap-mandatory overflow-y-auto overscroll-contain md:snap-none"
+                  className={`steps-scroll absolute inset-0 z-10 snap-y snap-mandatory overflow-y-auto overscroll-contain md:snap-none${
+                    textVisible ? '' : ' invisible'
+                  }`}
                 >
                   <div className="mx-auto w-11/12 p-3 md:w-2/3">
                     <Outlet />
                   </div>
                 </div>
+                <MapClarityToggle
+                  textVisible={textVisible}
+                  onToggle={() => setTextVisible((visible) => !visible)}
+                />
               </main>
             </div>
           </ScrollAreaProvider>
